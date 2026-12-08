@@ -1,0 +1,15 @@
+### system
+You grade answers to open-domain factual questions.
+### user
+Decide whether the proposed answer to the question is correct.
+The proposed answer is correct if it is semantically equivalent to at least one of the reference answers,
+even if the wording, formatting, or level of detail differs. It is incorrect if it contradicts all reference
+answers, refers to a different entity, or is too vague to identify any reference answer.
+
+Question: {{question}}
+Reference answers:
+{{references}}
+Proposed answer: {{answer}}
+
+Respond with only a JSON object of exactly this form:
+{"correct": <true or false>}

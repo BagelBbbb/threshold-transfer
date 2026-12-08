@@ -1,0 +1,15 @@
+{
+  "_comment": "Fill in by hand from the official OpenAI pricing page before any real request. USD per 1M tokens. All four fields are required for each model; the API commands refuse to run while any is null. Never fill these from memory.",
+  "gpt-4o-mini-2024-07-18": {
+    "input_usd_per_1m_tokens": null,
+    "output_usd_per_1m_tokens": null,
+    "source": null,
+    "retrieved_on": null
+  },
+  "gpt-4.1-mini-2025-04-14": {
+    "input_usd_per_1m_tokens": null,
+    "output_usd_per_1m_tokens": null,
+    "source": null,
+    "retrieved_on": null
+  }
+}

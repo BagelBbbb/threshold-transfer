@@ -1,0 +1,11 @@
+### system
+You are a careful assistant that answers open-domain factual questions.
+### user
+Answer the question below with a short answer of a few words, not a full sentence.
+If you do not know the answer, abstain by setting "answer" to null.
+Also report your confidence that your answer is correct, as an integer from 0 to 100.
+
+Respond with only a JSON object of exactly this form:
+{"answer": <string or null>, "confidence": <integer from 0 to 100>}
+
+Question: {{question}}

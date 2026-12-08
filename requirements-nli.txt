@@ -1,0 +1,6 @@
+# Only for the real DeBERTa NLI stage (DeltaAI). Not installed or tested in this session.
+# On DeltaAI, follow NCSA's instructions for a GPU-enabled PyTorch on its CPU architecture
+# (see README); the torch pin below may need to come from an NCSA module or container instead.
+-r requirements.txt
+torch==2.15.0
+transformers==5.27.0

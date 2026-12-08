@@ -1,0 +1,158 @@
+{
+  "profiles": {
+    "real": {
+      "data_dir": "data/real",
+      "cache_dir": "cache/real",
+      "outputs_dir": "outputs/real"
+    },
+    "synthetic": {
+      "data_dir": "data/synthetic",
+      "cache_dir": "cache/synthetic",
+      "outputs_dir": "outputs/synthetic"
+    },
+    "budget200": {
+      "data_dir": "data/budget200",
+      "cache_dir": "cache/budget200",
+      "outputs_dir": "outputs/budget200",
+      "overrides": {
+        "sampling": {
+          "n_per_dataset": 200
+        },
+        "splits": {
+          "n_calibration": 60,
+          "n_test": 140
+        }
+      }
+    },
+    "budget100": {
+      "data_dir": "data/budget100",
+      "cache_dir": "cache/budget100",
+      "outputs_dir": "outputs/budget100",
+      "overrides": {
+        "sampling": {
+          "n_per_dataset": 100
+        },
+        "splits": {
+          "n_calibration": 30,
+          "n_test": 70
+        }
+      }
+    },
+    "local200": {
+      "data_dir": "data/budget200",
+      "cache_dir": "cache/local200",
+      "outputs_dir": "outputs/local200",
+      "overrides": {
+        "sampling": {
+          "n_per_dataset": 200
+        },
+        "splits": {
+          "n_calibration": 60,
+          "n_test": 140
+        },
+        "inference": {
+          "backend": "local"
+        },
+        "models": {
+          "answer": "Qwen/Qwen2.5-7B-Instruct",
+          "judge": "Qwen/Qwen2.5-32B-Instruct"
+        },
+        "local": {
+          "revisions": {
+            "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28",
+            "Qwen/Qwen2.5-32B-Instruct": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd"
+          }
+        },
+        "nli": {
+          "revision": "7296194b9009373def4f7c5dad292651e4b5cf4e"
+        }
+      }
+    }
+  },
+  "datasets": {
+    "nq_open": {
+      "hf_id": "google-research-datasets/nq_open",
+      "hf_config": "nq_open",
+      "source_split": "validation"
+    },
+    "trivia_qa": {
+      "hf_id": "mandarjoshi/trivia_qa",
+      "hf_config": "rc.nocontext",
+      "source_split": "validation"
+    }
+  },
+  "sampling": {
+    "seed": 14001,
+    "n_per_dataset": 1000
+  },
+  "splits": {
+    "n_calibration": 300,
+    "n_test": 700,
+    "primary_seed": 0,
+    "repeat_seed_base": 1000,
+    "n_repeats": 30
+  },
+  "models": {
+    "answer": "gpt-4o-mini-2024-07-18",
+    "judge": "gpt-4.1-mini-2025-04-14"
+  },
+  "inference": {
+    "backend": "openai"
+  },
+  "local": {
+    "revisions": {},
+    "dtype": "bfloat16",
+    "assistant_prefill": {
+      "answer": "{\"answer\":",
+      "judge": "{\"correct\":"
+    },
+    "batch_size": 32,
+    "device": "cuda",
+    "max_sample_draws": 5
+  },
+  "prompts": {
+    "main": "main_answer_v1",
+    "sample": "sample_answer_v1",
+    "judge": "judge_v1",
+    "nli": "nli_input_v1"
+  },
+  "generation": {
+    "main": {
+      "temperature": 0,
+      "max_completion_tokens": 100
+    },
+    "samples": {
+      "n_samples": 10,
+      "temperature": 0.7,
+      "max_completion_tokens": 60
+    },
+    "judge": {
+      "temperature": 0,
+      "max_completion_tokens": 20
+    }
+  },
+  "api": {
+    "base_url": "https://api.openai.com/v1",
+    "max_attempts": 4,
+    "backoff_base_s": 2.0,
+    "timeout_s": 60
+  },
+  "risk_target": {
+    "numerator": 1,
+    "denominator": 10
+  },
+  "bootstrap": {
+    "n_resamples": 2000,
+    "seed": 20250
+  },
+  "audit": {
+    "n_per_dataset": 50,
+    "seed": 5050
+  },
+  "nli": {
+    "model": "microsoft/deberta-large-mnli",
+    "revision": null,
+    "batch_size": 64,
+    "device": "cuda"
+  }
+}

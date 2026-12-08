@@ -1,0 +1,4 @@
+# Only for `python -m ttransfer download-data` (real downloads). Not installed or tested in this session.
+-r requirements.txt
+datasets==5.2.0
+huggingface_hub==2.6.0
